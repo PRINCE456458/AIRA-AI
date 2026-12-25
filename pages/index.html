@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aira - your free AI assistant</title>
+<meta name="description" content="Chat with Aira, a friendly free AI assistant. Ask anything, in English or Hinglish.">
+<meta property="og:title" content="Aira - your free AI assistant">
+<meta property="og:description" content="Chat with Aira, a friendly free AI assistant. Ask anything, in English or Hinglish.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="__ORIGIN__/">
+<meta property="og:image" content="__ORIGIN__/static/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07030f">
+<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="stylesheet" href="/static/type.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="nofile" class="nofile">This page must be opened through the server. In your terminal run: python app.py and then open http://127.0.0.1:5000</div>
+<div id="scrim" class="scrim" hidden></div>
+<aside id="drawer" class="drawer" aria-label="Saved chats" hidden>
+  <div class="drawer-head"><strong>Your chats</strong><button id="drawerClose" class="ghost icon" type="button" aria-label="Close">&times;</button></div>
+  <button id="drawerNew" class="primary wide" type="button">+ New chat</button>
+  <input id="chatSearch" class="chatsearch" type="search" placeholder="Search your chats..." maxlength="60" aria-label="Search your chats" hidden>
+  <p id="drawerGuest" class="muted">Log in to save your chats online and open them on any device.</p>
+  <ul id="chatList" class="chatlist"></ul>
+</aside>
+<svg class="sprite" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2zM16 14h.01"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V4a3 3 0 0 0-3 0zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+    <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14 3h-4l-.6 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2L10 21h4l.6-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14 7l3 3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-chevrons" viewBox="0 0 24 24"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></symbol>
+  </defs>
+</svg>
+
+<div id="sideScrim" class="scrim" hidden></div>
+<div class="shell" id="shell">
+  <aside id="sidebar" class="sidebar" aria-label="Main menu">
+    <div class="side-brand">
+      <img class="logoimg" src="/static/logo.svg" alt="" width="36" height="36">
+      <div class="side-text"><strong>Aira AI</strong><span class="tag">Your Personal AI</span></div>
+    </div>
+    <nav id="sideNav" class="side-nav" aria-label="Sections"></nav>
+    <div class="side-foot">
+      <button id="collapseBtn" class="ghost side-collapse" type="button" aria-label="Shrink or expand the menu"><svg class="ic"><use href="#i-chevrons"/></svg><span class="side-text">Shrink menu</span></button>
+      <a class="side-link side-text" href="/privacy">Privacy</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button id="sideBtn" class="ghost icon sidebtn" type="button" aria-label="Open menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <h1 id="viewTitle" class="view-title">Home</h1>
+      <div class="actions">
+        <button id="openFeedback" class="ghost" type="button">Feedback</button>
+        <button id="accountBtn" class="ghost" type="button">Log in</button>
+      </div>
+    </header>
+
+    <section id="view-home" class="view page-wrap" aria-label="Home">
+      <div class="hero-card">
+        <img class="hero-mini" src="/static/logo.svg" alt="" width="72" height="72">
+        <div class="hero-copy">
+          <p class="sub">Think &middot; Ask &middot; Create &middot; Explore</p>
+          <h2 id="homeHello">Welcome to Aira</h2>
+          <p class="muted">Your Personal AI. Pick a mode to start.</p>
+        </div>
+        <a class="primary linkbtn" href="#/chat" id="homeStart">Start chatting</a>
+      </div>
+      <h3 class="sec">Start with a mode</h3>
+      <div id="modeCards" class="cards"></div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Today</h3>
+          <p id="usageText" class="big">&nbsp;</p>
+          <div class="bar" role="progressbar" aria-label="Messages used today" aria-valuemin="0" aria-valuemax="100" id="usageBarWrap"><span id="usageBar"></span></div>
+          <p id="usageNote" class="muted small"></p>
+        </div>
+        <div class="card">
+          <h3>Your chats</h3>
+          <ul id="recentList" class="recent"></ul>
+          <p id="recentEmpty" class="muted"></p>
+          <button id="homeLogin" class="ghost" type="button" hidden>Log in to save your chats</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>What is switched on</h3>
+        <ul id="capList" class="caps"></ul>
+      </div>
+      <div class="card">
+        <h3>Explore your tools</h3>
+        <div id="toolCards" class="cards"></div>
+      </div>
+    </section>
+
+    <section id="view-projects" class="view page-wrap" hidden aria-label="Projects">
+      <div id="projList">
+        <div class="card head">
+          <div>
+            <h3>Your projects</h3>
+            <p class="muted small">A project keeps related chats together and gives Aira standing instructions, such as &quot;answer in Hinglish&quot;.</p>
+          </div>
+          <button id="projNew" class="primary" type="button">New project</button>
+        </div>
+        <p id="projGuest" class="card muted" hidden>Log in to create projects. Projects are saved to your account.</p>
+        <p id="projEmpty" class="muted" hidden>You have no projects yet. Press <b>New project</b> to make your first one.</p>
+        <div id="projCards" class="cards"></div>
+        <p id="projLimit" class="muted small"></p>
+      </div>
+      <div id="projDetail" hidden>
+        <p><a href="#/projects" class="back">&larr; All projects</a></p>
+        <div class="card">
+          <h3 id="pdName"></h3>
+          <p class="muted small">Instructions Aira follows in every chat of this project</p>
+          <p id="pdInstr" class="instr"></p>
+          <div class="row left">
+            <button id="pdChat" class="primary" type="button">New chat in this project</button>
+            <button id="pdEdit" class="ghost" type="button">Edit</button>
+            <button id="pdDelete" class="ghost danger" type="button">Delete project</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Chats in this project</h3>
+          <ul id="pdChats" class="recent"></ul>
+          <p id="pdEmpty" class="muted" hidden>No chats here yet. Start one above, or use the project menu in AI Chat to move an existing chat in.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-help" class="view page-wrap" hidden aria-label="Help and support">
+      <div class="card">
+        <h3>Need help?</h3>
+        <p class="muted">Read the answers below. If you are still stuck, send feedback and the owner will read it.</p>
+        <div class="row left">
+          <button id="helpFeedback" class="primary" type="button">Send feedback</button>
+          <a id="helpWhatsapp" class="ghost linkbtn" href="#" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a>
+          <a id="helpInsta" class="ghost linkbtn" href="#" target="_blank" rel="noopener noreferrer" hidden>Instagram</a>
+        </div>
+      </div>
+      <div class="card faq">
+        <h3>Questions people ask</h3>
+        <details><summary>Is Aira free?</summary><p>Yes. To keep it free for everyone, each person has a daily message limit. You can see how many you have left on the Home page.</p></details>
+        <details><summary>Are my chats saved?</summary><p>If you are not logged in, your chat stays only in this browser. If you create an account, your chats are saved online and you can open them from any device.</p></details>
+        <details><summary>I forgot my password.</summary><p>There is no reset by email yet. Send feedback and say which email you used, and the owner can set a new password for you.</p></details>
+        <details><summary>How do I make a website?</summary><p>Open AI Chat, choose the <b>Website builder</b> mode, and describe the site. When Aira writes the code, press <b>Preview</b> to see it or <b>Download</b> to save the file.</p></details>
+        <details><summary>Aira said something wrong.</summary><p>Aira is an AI and can make mistakes. Check important facts, and do not rely on it for medical, legal or money decisions.</p></details>
+        <details><summary>How do I delete my data?</summary><p>Log in, press <b>Account</b>, and choose <b>Delete account</b>. This erases your account and all saved chats.</p></details>
+      </div>
+      <div class="card"><h3>Privacy</h3><p class="muted">Read how your information is handled on the <a href="/privacy">privacy page</a>.</p></div>
+    </section>
+
+    <section id="view-chat" class="view chatview" hidden aria-label="AI Chat">
+      <div class="chatbar">
+        <button id="menuBtn" class="ghost" type="button" aria-label="Saved chats">Chats</button>
+        <button id="newChat" class="ghost" type="button">New chat</button>
+        <label class="projpick" id="projPick" hidden><span class="muted small">Project</span>
+          <select id="projectSel" aria-label="Project for this chat"><option value="">No project</option></select>
+        </label>
+      </div>
+      <main id="chat" class="chat" aria-live="polite">
+        <section id="welcome" class="welcome hero">
+          <div class="aira-orb-stage" aria-label="AIRA cosmic AI core">
+            <span class="aira-orbit aira-orbit-one" aria-hidden="true"></span>
+            <span class="aira-orbit aira-orbit-two" aria-hidden="true"></span>
+            <span class="aira-orbit aira-orbit-three" aria-hidden="true"></span>
+            <span class="aira-orb-aura" aria-hidden="true"></span>
+            <div class="aira-planet-core" role="img" aria-label="AIRA cosmic AI planet">
+              <span class="planet-land" aria-hidden="true"></span>
+              <span class="planet-cloud" aria-hidden="true"></span>
+              <span class="planet-flare" aria-hidden="true"></span>
+            </div>
+          </div>
+          <h2>Aira AI</h2>
+          <p class="sub">Think &middot; Ask &middot; Create &middot; Explore</p>
+          <p>Your free personal AI. Chat in English or Hinglish.</p>
+          <div class="features">
+            <div class="feature"><b>Chat</b><span>Ask anything</span></div>
+            <div class="feature" data-feature="search"><b>Search</b><span>Web answers with sources</span></div>
+            <div class="feature" data-feature="image"><b>Photos</b><span>Understand pictures</span></div>
+            <div class="feature"><b>Builder</b><span>Make a website</span></div>
+          </div>
+          <div class="chips" id="chips">
+            <button type="button" class="chip">Explain how the internet works in simple words</button>
+            <button type="button" class="chip">Write a short, funny birthday message for my friend</button>
+            <button type="button" class="chip">Give me a 3-day plan to learn Python basics</button>
+            <button type="button" class="chip">Mujhe ek acchi career advice do after 12th</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="bottom">
+        <div class="controls">
+          <label class="sr" for="mode">Mode</label>
+          <select id="mode" aria-label="Mode"></select>
+          <label id="searchWrap" class="toggle" hidden><input type="checkbox" id="searchOn"> Search web</label>
+          <button id="attachBtn" class="ghost" type="button" hidden>Photo</button>
+          <input id="fileInput" type="file" accept="image/*" hidden>
+          <span id="thumbWrap" class="thumbwrap" hidden><img id="thumb" alt="Attached photo"><button id="thumbX" type="button" aria-label="Remove photo">&times;</button></span>
+        </div>
+        <form id="form" class="composer" autocomplete="off">
+          <textarea id="input" rows="1" maxlength="2000" placeholder="Message Aira..." aria-label="Message"></textarea>
+          <button id="send" class="send" type="submit" aria-label="Send">Send</button>
+          <button id="stop" class="send stop" type="button" aria-label="Stop" hidden>Stop</button>
+        </form>
+        <p class="note">
+          <span id="left"></span>
+          Aira is an AI and can make mistakes. Don't share passwords or private details.
+          <a href="/privacy">Privacy</a>
+          <a id="instaLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Instagram</a>
+        </p>
+      </footer>
+    </section>
+  </div>
+</div>
+
+<dialog id="feedbackDialog" class="dialog">
+  <form id="feedbackForm" method="dialog">
+    <h3>Send feedback</h3>
+    <label for="fbType">What is it about?</label>
+    <select id="fbType">
+      <option>Problem</option><option>Idea</option><option>Question</option><option>Praise</option>
+    </select>
+    <label>How do you like Aira?</label>
+    <div class="stars" id="stars" role="group" aria-label="Rating">
+      <button type="button" data-v="1" aria-label="1 star">&#9734;</button>
+      <button type="button" data-v="2" aria-label="2 stars">&#9734;</button>
+      <button type="button" data-v="3" aria-label="3 stars">&#9734;</button>
+      <button type="button" data-v="4" aria-label="4 stars">&#9734;</button>
+      <button type="button" data-v="5" aria-label="5 stars">&#9734;</button>
+    </div>
+    <label for="fbText">Your message</label>
+    <textarea id="fbText" rows="4" maxlength="1000" placeholder="Tell me what happened or what you want..."></textarea>
+    <p id="fbWho" class="muted small" hidden></p>
+    <div id="fbGuest">
+      <label for="fbContact">Email (optional, only if you want a reply)</label>
+      <input id="fbContact" type="text" maxlength="100" autocomplete="off">
+    </div>
+    <div id="fbWaBlock" hidden>
+      <label for="fbWhatsapp">WhatsApp number (optional, with country code)</label>
+      <input id="fbWhatsapp" type="tel" maxlength="24" placeholder="+91 98765 43210" autocomplete="tel">
+      <label class="check"><input id="fbConsent" type="checkbox"> <span>I agree that the owner of Aira may contact me on this WhatsApp number about my feedback. I can ask for it to be deleted at any time. You do not need to share a number to use Aira.</span></label>
+    </div>
+    <p id="fbStatus" class="status" role="status"></p>
+    <div class="row">
+      <button type="button" id="fbCancel" class="ghost">Close</button>
+      <button type="submit" id="fbSend" class="primary">Send</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="projectDialog" class="dialog">
+  <form id="projectForm" method="dialog">
+    <h3 id="projectTitle">New project</h3>
+    <label for="projName">Name</label>
+    <input id="projName" type="text" maxlength="60" required>
+    <label for="projInstr">Instructions for Aira (optional)</label>
+    <textarea id="projInstr" rows="5" maxlength="2000" placeholder="Example: Explain like I am a first-year student. Always give one practice question."></textarea>
+    <p id="projStatus" class="status" role="status"></p>
+    <div class="row">
+      <button type="button" id="projCancel" class="ghost">Cancel</button>
+      <button type="submit" id="projSave" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="authDialog" class="dialog">
+  <form id="authForm" method="dialog">
+    <h3 id="authTitle">Log in</h3>
+    <div id="googleBlock" hidden>
+      <p class="muted small">Log in with your Google account. Aira never sees your Google password.</p>
+      <a id="googleBtn" class="google-btn" href="/auth/google"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2045c0-.638-.0573-1.2518-.1636-1.8409H9v3.4814h4.8436c-.2086 1.125-.8427 2.0782-1.7959 2.7164v2.2581h2.9087c1.7018-1.5668 2.6836-3.874 2.6836-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.4673-.806 5.9564-2.1805l-2.9087-2.2581c-.8059.54-1.8368.859-3.0477.859-2.3441 0-4.3282-1.5831-5.0359-3.7104H.9573v2.3318C2.4382 15.9832 5.4818 18 9 18z"/><path fill="#FBBC05" d="M3.9641 10.71c-.18-.54-.2823-1.1168-.2823-1.71s.1023-1.17.2823-1.71V4.9582H.9573C.3477 6.1731 0 7.5477 0 9s.3477 2.8268.9573 4.0418L3.9641 10.71z"/><path fill="#EA4335" d="M9 3.5795c1.3214 0 2.5077.4541 3.4405 1.346l2.5813-2.5814C13.4632.8918 11.426 0 9 0 5.4818 0 2.4382 2.0168.9573 4.9582L3.9641 7.29C4.6718 5.1627 6.6559 3.5795 9 3.5795z"/></svg><span>Continue with Google</span></a>
+      <p id="orLine" class="muted small orline" hidden>or use an older email account</p>
+    </div>
+    <p id="authError" class="status bad" role="alert"></p>
+    <div id="passBlock">
+      <label for="authEmail">Email</label>
+      <input id="authEmail" type="email" maxlength="120" autocomplete="email" required>
+      <label for="authPass">Password</label>
+      <input id="authPass" type="password" minlength="8" maxlength="100" autocomplete="current-password" required>
+      <p class="muted small">There is no password reset by email, so remember your password.</p>
+      <p id="authStatus" class="status" role="status"></p>
+    </div>
+    <div class="row">
+      <button type="button" id="authSwitch" class="ghost">Create account</button>
+      <button type="button" id="authCancel" class="ghost">Close</button>
+      <button type="submit" id="authGo" class="primary">Log in</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="accountDialog" class="dialog">
+  <form id="accountForm" method="dialog">
+    <h3>Your account</h3>
+    <div class="acct">
+      <img id="accountPic" class="avatar" alt="" width="44" height="44" referrerpolicy="no-referrer" hidden>
+      <div><b id="accountName"></b><p id="accountEmail" class="muted"></p></div>
+    </div>
+    <p><a id="adminLink" href="/admin" hidden>Open the feedback page (admin)</a></p>
+    <label id="delLabel" for="delPass">To delete your account and all saved chats, type your password:</label>
+    <input id="delPass" type="password" maxlength="100" autocomplete="current-password">
+    <p id="accountStatus" class="status" role="status"></p>
+    <div class="row">
+      <button type="button" id="logoutBtn" class="ghost">Log out</button>
+      <button type="button" id="deleteBtn" class="ghost danger">Delete account</button>
+      <button type="button" id="accountClose" class="primary">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="previewDialog" class="dialog wide-dialog">
+  <div class="pvbar"><span>Preview (runs in a safe sandbox)</span><button type="button" id="pvClose" class="ghost">Close</button></div>
+  <div id="pvHolder" class="pvholder"></div>
+</dialog>
+
+<script defer src="/static/app.js"></script>
+<script defer src="/static/kit.js"></script>
+<script defer src="/static/views1.js"></script>
+<script defer src="/static/views2.js"></script>
+<script defer src="/static/dashboard.js"></script>
+<script defer src="/static/projects.js"></script>
+<script defer src="/static/cosmic-motion.js"></script>
+</body>
+</html>
